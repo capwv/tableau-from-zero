@@ -2493,7 +2493,7 @@ function renderChallenges(){
     b.onclick=function(){cur=i;selRows.value='all';solBox.hidden=true;solBox.textContent='';solBtn.hidden=false;input.value='';renderChallenges();showCur();input.focus();};
     chHost.appendChild(b);
   });
-  document.getElementById('dx-score').textContent='حليت '+n+' من '+TAB_CHALLENGES.length+' تحدي';
+  solBtn.hidden=(cur<0);document.getElementById('dx-score').textContent='حليت '+n+' من '+TAB_CHALLENGES.length+' تحدي';
 }
 function showCur(){
   if(cur<0){chInfo.hidden=true;return;}
@@ -2518,7 +2518,7 @@ function run(){
     if(r.groups){
       txt='<table class="fx-grid"><tr><th>'+esc(gf)+'</th><th>القيمة</th></tr>'+
         r.groups.map(function(g){return '<tr><td>'+esc(g.key)+'</td><td>'+esc(D.fmt(g.value))+'</td></tr>';}).join('')+'</table>';
-      addLine(f,txt,'fx-ok');
+      var lg=addLine(f,txt,'fx-ok');if(cur>=0){var vg=document.createElement('div');vg.className='dx-verdict no';vg.textContent='❌ التحدي محتاج ناتج رقم واحد. رجّع الـ Rows على "بدون" وجرب تاني.';lg.appendChild(vg);}
     }else{
       txt=(r.name?'['+esc(r.name)+'] اتسجل = ':'= ')+esc(D.fmt(r.value));
       var line=addLine(f,txt,'fx-ok');
@@ -2530,7 +2530,7 @@ function run(){
         if(ok){solved[cur]=true;save();renderChallenges();}
       }else if(cur>=0&&!r.name){
         var v2=document.createElement('div');v2.className='dx-verdict no';v2.textContent='❌ التحدي محتاج ناتج رقم واحد، والصيغة دي رجعت حاجة تانية (لو Rows مختارة، رجّعها "بدون").';line.appendChild(v2);
-      }
+      }else if(cur<0){var v3=document.createElement('div');v3.className='dx-verdict';v3.style.color='var(--muted)';v3.textContent='لو ده حل تحدي، اختار التحدي من فوق الأول عشان أقارن ناتجك بالمطلوب.';line.appendChild(v3);}
     }
   }catch(e){
     addLine(f,e&&e.tab?('خطأ: '+esc(e.message)):'خطأ في الصيغة: راجع الأقواس والأسماء','fx-err');
